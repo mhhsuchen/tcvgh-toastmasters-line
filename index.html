@@ -22,8 +22,8 @@ const CDN="https://cdn.hypelink.app/user/12f3adb0-b65e-4652-aaaf-14f87384d98d/mc
 const MEETS=["2027-01-06","2027-01-20","2027-02-17","2027-03-03","2027-03-17"];
 const PLACE="研究大樓 2 樓 第三會議室",TIME="18:30–20:00";
 // 創會故事
-const FOUND={img:CDN+"375ed0e1-075a-402b-aa63-44a4cfaa2dcd",tag:"創會故事",title:"我們的院長，是個老 Toastmaster",text:["傅雲慶院長三十多年前就加入 Toastmasters，在這裡學到很多。","所以，中榮也有了這個社團。"],btn:"看創會故事",url:SITE+"/site/story"};
-const JOIN={img:CDN+"744fa7f6-b514-4585-a1da-bb3b067d328e",tag:"加入我們",title:"下一個故事，等你來說",text:["不用會演講，也不用英文很好。先來坐坐，看看我們怎麼練習。"],btn:"我想加入",url:SITE+"/site/contact"};
+const FOUND={img:CDN+"2eb7fb38-5bf8-4637-a4ed-af5ce3ecef6d",tag:"創會故事",title:"老 Toastmaster 把舞台帶回中榮",text:["傅雲慶院長三十多年前就加入 Toastmasters，在這裡學到很多。","所以，中榮也有了這個社團。"],btn:"看創會故事",url:SITE+"/site/story"};
+const JOIN={img:CDN+"36dbe6d2-865e-4cd3-a2f9-c8787f23baff",tag:"加入我們",title:"下一個故事，等你來說",text:["不用會演講，也不用英文很好。先來坐坐，看看我們怎麼練習。"],btn:"我想加入",url:SITE+"/site/contact"};
 // 晨報連結用 ?d= 帶入：m 例會日 g 缺額 s 會員故事{n 姓名,j 職類,t 標題,p 內文,q 金句}
 function data(){try{const d=new URLSearchParams(location.search).get("d");if(!d)return{};
  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))||{}}catch(e){return{}}}
