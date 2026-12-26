@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中榮國際演講會｜LINE 卡片</title>
-<meta property="og:title" content="中榮國際演講會｜LINE 卡片"><meta property="og:image" content="https://mhhsuchen.github.io/tcvgh-toastmasters-line/stage.png">
+<meta property="og:title" content="中榮國際演講會｜LINE 卡片"><meta property="og:image" content="https://cdn.hypelink.app/user/12f3adb0-b65e-4652-aaaf-14f87384d98d/mcp/2eb7fb38-5bf8-4637-a4ed-af5ce3ecef6d">
 <style>
 body{margin:0;background:#e9edf0;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;color:#1f2b33}
-main{max-width:1240px;margin:auto;padding:20px 16px 110px}h1{font-size:19px;margin:0 0 14px;color:#004165}
+main{max-width:1540px;margin:auto;padding:20px 16px 110px}h1{font-size:19px;margin:0 0 14px;color:#004165}
 #cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .c{flex:0 0 290px;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .c img{display:block;width:100%;aspect-ratio:20/13;object-fit:cover}.b{flex:1}
@@ -17,35 +17,33 @@ main{max-width:1240px;margin:auto;padding:20px 16px 110px}h1{font-size:19px;marg
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 const LIFF_ID="2013439414-6FkiraaP",SITE="https://hypelink.app/@TCVGHToastmasters",IMG="https://mhhsuchen.github.io/tcvgh-toastmasters-line/";
-const BLUE="#004165",RED="#772432",GOLD="#F2DF74",INK="#1F2B33",GRAY="#5B6670";
+const CDN="https://cdn.hypelink.app/user/12f3adb0-b65e-4652-aaaf-14f87384d98d/mcp/",BLUE="#004165",RED="#772432",GOLD="#F2DF74",INK="#1F2B33",GRAY="#5B6670";
 // 例會日期（有異動改這裡）
 const MEETS=["2027-01-06","2027-01-20","2027-02-17","2027-03-03","2027-03-17"];
 const PLACE="研究大樓 2 樓 第三會議室",TIME="18:30–20:00";
 // 創會故事
-const FOUND=[
- {img:"stage",tag:"創會故事",title:"從一封信，到一個舞台",text:["2026 年 4 月，一封全院信問大家：想不想一起練習用英文上台？","第一次調查，就有 26 位同仁回覆。醫師、護理師、藥師、醫檢師、行政同仁，原本各忙各的，因為同一個念頭坐在一起。"],btn:"看我們在做什麼"},
- {img:"road",tag:"創會之路",title:"我們這樣走過來",rows:[["4 月","全院招募，26 人回覆"],["7/9","走出醫院，觀摩別人的例會"],["8/31","院內第一場示範例會"],["10/6","國際總會通過創會"],["11/18","創會典禮，正式啟程"]],btn:"認識分會"}];
-const JOIN={img:"join",tag:"加入我們",title:"下一個故事，等你來說",text:["不用會演講，也不用英文很好。先來坐坐，看看我們怎麼練習。"],btn:"我想加入"};
+const FOUND={img:CDN+"375ed0e1-075a-402b-aa63-44a4cfaa2dcd",tag:"創會故事",title:"我們的院長，是個老 Toastmaster",text:["傅雲慶院長三十多年前就加入 Toastmasters，在這裡學到很多。","所以，中榮也有了這個社團。"],btn:"看創會故事",url:SITE+"/site/story"};
+const JOIN={img:CDN+"744fa7f6-b514-4585-a1da-bb3b067d328e",tag:"加入我們",title:"下一個故事，等你來說",text:["不用會演講，也不用英文很好。先來坐坐，看看我們怎麼練習。"],btn:"我想加入",url:SITE+"/site/contact"};
 // 晨報連結用 ?d= 帶入：m 例會日 g 缺額 s 會員故事{n 姓名,j 職類,t 標題,p 內文,q 金句}
 function data(){try{const d=new URLSearchParams(location.search).get("d");if(!d)return{};
  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))||{}}catch(e){return{}}}
 const S=(v,n)=>String(v||"").trim().slice(0,n);
 function cards(){const d=data(),now=new Date(Date.now()+288e5).toISOString().slice(0,10);
  const day=MEETS.includes(d.m)&&d.m>=now?d.m:MEETS.find(x=>x>=now),out=[],s=d.s;
- if(s&&s.n&&s.p)out.push({img:"voice",tag:"會員故事",title:S(s.t,40)||S(s.n,20),sub:[S(s.n,20),S(s.j,20)].filter(Boolean).join("｜"),text:[S(s.p,220)],quote:S(s.q,60),btn:"認識我們的分會"});
- else out.push(...FOUND);
  if(day){const g=(Array.isArray(d.g)&&d.m===day?d.g:[]).map(x=>S(x,12)).filter(Boolean).slice(0,8),[,m,dd]=day.split("-");
-  out.push({img:"meet",tag:"下次例會",title:`${+m}/${+dd}（三）晚上見`,rows:[["時間",TIME],["地點",PLACE],...(g.length?[["徵求",g.join("、")]]:[])],text:[g.length?"想試哪個角色？直接在群組回覆就可以。":"歡迎帶一位同事來旁聽。"],btn:"看例會角色"})}
+  out.push({img:"meet",tag:"下次例會",title:`${+m}/${+dd}（三）晚上見`,rows:[["時間",TIME],["地點",PLACE],...(g.length?[["徵求",g.join("、")]]:[])],text:[g.length?"想試哪個角色？直接在群組回覆就可以。":"歡迎帶一位同事來旁聽。"],btn:"看例會怎麼進行",url:SITE+"/site/meeting"})}
+ if(s&&s.n&&s.p)out.push({img:"voice",tag:"會員故事",title:S(s.t,40)||S(s.n,20),sub:[S(s.n,20),S(s.j,20)].filter(Boolean).join("｜"),text:[S(s.p,220)],quote:S(s.q,60),btn:"認識我們的分會",url:SITE+"/site"});
+ else out.push(FOUND);
  out.push(JOIN);return out}
 const T=(text,o)=>({type:"text",text,wrap:true,color:INK,size:"sm",...o}),X=(layout,contents,o)=>({type:"box",layout,contents,...o});
 function bubble(c){const red=c.img==="meet"||c.img==="voice",col=red?RED:BLUE;return{type:"bubble",size:"mega",
- hero:{type:"image",url:IMG+c.img+".png",size:"full",aspectRatio:"20:13",aspectMode:"cover"},
+ hero:{type:"image",url:c.img.startsWith("http")?c.img:IMG+c.img+".png",size:"full",aspectRatio:"20:13",aspectMode:"cover"},
  body:X("vertical",[T(c.tag,{size:"xs",weight:"bold",color:col}),T(c.title,{size:"xl",weight:"bold"}),
   ...(c.sub?[T(c.sub,{color:GRAY})]:[]),
   ...(c.rows||[]).map(r=>X("horizontal",[T(r[0],{weight:"bold",color:col,flex:2}),T(r[1],{flex:6})],{spacing:"md"})),
   ...(c.text||[]).map(t=>T(t,{lineSpacing:"6px"})),
   ...(c.quote?[X("vertical",[T("「"+c.quote+"」",{weight:"bold",size:"md"})],{backgroundColor:"#FBF6DC",cornerRadius:"8px",paddingAll:"12px"})]:[])],{spacing:"md",paddingAll:"20px"}),
- footer:X("vertical",[{type:"button",style:"primary",color:col,height:"sm",action:{type:"uri",label:c.btn,uri:SITE}}],{paddingAll:"16px",paddingTop:"0px"})}}
+ footer:X("vertical",[{type:"button",style:"primary",color:col,height:"sm",action:{type:"uri",label:c.btn,uri:c.url}}],{paddingAll:"16px",paddingTop:"0px"})}}
 const $=id=>document.getElementById(id),Z={xs:12,sm:14,md:16,xl:20};let MESSAGE;
 function el(n){let e;if(n.type==="text"){e=document.createElement("div");e.textContent=n.text;e.style.cssText=`font-size:${Z[n.size]}px;line-height:1.55;color:${n.color};font-weight:${n.weight||"normal"};flex:${n.flex||"none"}`;return e}
  if(n.type==="image"){e=document.createElement("img");e.src=n.url.replace(IMG,"");e.alt="";return e}
