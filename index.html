@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCVGH Toastmasters 卡片分享</title>
+<style>
+body{margin:0;background:#eef1f3;font-family:"Microsoft JhengHei","PingFang TC",sans-serif;color:#222}
+main{max-width:980px;margin:auto;padding:20px}h1{font-size:20px;color:#004165}
+#cards{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px}
+.c{flex:0 0 290px;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.v{display:flex;flex-direction:column;gap:10px;padding:18px}.bd{flex:1}.r{display:flex;gap:10px}
+.c a{display:block;text-align:center;color:#fff;text-decoration:none;border-radius:8px;padding:10px}
+#go{width:100%;font:inherit;font-size:18px;padding:14px;border:0;border-radius:10px;background:#004165;color:#fff;margin-top:8px}
+#go:disabled{background:#6b7780}
+</style></head><body><main><h1>預覽，確認後傳到 LINE 群組</h1><div id="cards"></div>
+<button id="go" disabled>準備中…</button><p id="msg" role="status"></p></main>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+const LIFF_ID="2013439414-6FkiraaP", SITE="https://hypelink.app/@TCVGHToastmasters";
+const BLUE="#004165", MAROON="#772432", GRAY="#5B6670";
+// ===== 每次例會只改這一段 =====
+const ALT="臺中榮總 Toastmasters｜1/6（三）例會通知";
+const CARDS=[
+{tag:"例會通知",title:"1/6（三）例會見！",color:BLUE,
+ rows:[["時間","18:30–20:00"],["地點","研究大樓 2 樓 第三會議室"],["語言","全程英文，講錯也沒關係"]],
+ lines:[],note:"歡迎帶一位同事來旁聽。",button:"看例會介紹",url:SITE},
+{tag:"角色招募",title:"1/6 還缺這些角色",color:MAROON,rows:[],
+ lines:["• 例會召集人","• 總講評","• 講評 2、講評 3","• 拍照"],
+ note:"想試試看，請直接在群組回覆角色名稱。",button:"看角色說明",url:SITE},
+{tag:"加入我們",title:"一起練英文、練表達",color:BLUE,rows:[],
+ lines:["醫師、護理師、藥師、醫檢師、行政人員都歡迎。"],
+ note:"每月第一、三個週三 18:30–20:00",button:"我想加入",url:SITE}
+];
+// ===== 以下不用改 =====
+const T=(text,o)=>({type:"text",text,wrap:true,...o});
+const X=(layout,contents,o)=>({type:"box",layout,contents,...o});
+const MESSAGE={type:"flex",altText:ALT,contents:{type:"carousel",contents:CARDS.map(c=>({type:"bubble",size:"mega",
+ header:X("vertical",[T("TCVGH Toastmasters｜"+c.tag,{size:"xs",color:"#FFFFFF"}),T(c.title,{size:"xl",color:"#FFFFFF",weight:"bold"})],{backgroundColor:c.color,paddingAll:"20px",spacing:"sm"}),
+ body:X("vertical",[...c.rows.map(r=>X("baseline",[T(r[0],{size:"sm",color:GRAY,flex:2}),T(r[1],{size:"sm",color:"#222222",weight:"bold",flex:6})],{spacing:"md"})),...c.lines.map(s=>T(s,{size:"md"})),T(c.note,{size:"sm",color:GRAY})],{spacing:"md",paddingAll:"20px"}),
+ footer:X("vertical",[{type:"button",style:"primary",color:c.color,height:"sm",action:{type:"uri",label:c.button,uri:c.url}}],{paddingAll:"16px"})}))}};
+const $=id=>document.getElementById(id),SZ={xs:12,sm:14,md:16,xl:20};
+function el(n){
+ if(n.type==="text"){const d=document.createElement("div");d.textContent=n.text;d.style.cssText=`font-size:${SZ[n.size]}px;color:${n.color||"#222"};font-weight:${n.weight||"normal"};flex:${n.flex||"none"}`;return d}
+ if(n.type==="button"){const a=document.createElement("a");a.textContent=n.action.label;a.href=n.action.uri;a.style.background=n.color;return a}
+ const b=document.createElement("div");b.className=n.layout==="baseline"?"r":"v";if(n.backgroundColor)b.style.background=n.backgroundColor;n.contents.forEach(x=>b.append(el(x)));return b}
+MESSAGE.contents.contents.forEach(c=>{const d=document.createElement("div");d.className="c";["header","body","footer"].forEach(k=>{const x=el(c[k]);if(k==="body")x.classList.add("bd");d.append(x)});$("cards").append(d)});
+(async()=>{const go=$("go"),msg=$("msg");
+ try{
+  await liff.init({liffId:LIFF_ID});
+  if(!liff.isLoggedIn()){go.disabled=false;go.textContent="用 LINE 登入後分享";go.onclick=()=>liff.login({redirectUri:location.href});return}
+  if(!liff.isApiAvailable("shareTargetPicker")){go.textContent="無法分享";msg.textContent="請更新 LINE，或確認 LIFF 已開啟 shareTargetPicker。";return}
+  go.disabled=false;go.textContent="選擇群組並傳送";
+  go.onclick=async()=>{try{const r=await liff.shareTargetPicker([MESSAGE],{isMultiple:true});msg.textContent=r?"已傳送！":"已取消，沒有傳送。"}catch(e){msg.textContent="傳送失敗："+e.message}};
+ }catch(e){go.textContent="啟動失敗";msg.textContent=e.message}
+})();
+</script></body></html>
