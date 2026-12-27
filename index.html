@@ -28,27 +28,31 @@ const PATH={en:"/site",zh:"/site"};
 const CLUB=CDN+"2eb7fb38-5bf8-4637-a4ed-af5ce3ecef6d",TEAM=CDN+"36dbe6d2-865e-4cd3-a2f9-c8787f23baff";
 const TX={
 en:{h:"Swipe to preview, then send",alt:"TCVGH Toastmasters | ",go:"Choose a chat and send",login:"Log in with LINE to send",no:"Can't send",upd:"Please update LINE and try again.",sent:"Sent!",cancel:"Cancelled. Nothing was sent.",fail:"Couldn't send: ",boot:"Couldn't start",wait:"Loading…",
- meet:{tag:"Next Meeting",when:"When",where:"Where",need:"Open roles",time:"18:30–20:00",place:"Research Building 2F, Conference Room 3",ask:"Want to try a role? Just reply in this chat.",come:"Bring a colleague along as a guest.",btn:"How meetings work"},
+ meet:{tag:"Next Meeting",when:"When",where:"Where",need:"Open roles",cast:"On stage",time:"18:30–20:00",place:"Research Building 2F, Conference Room 3",ask:"Want to try a role? Just reply in this chat.",come:"Bring a colleague along as a guest.",btn:"How meetings work",who:"See the lineup"},
  story:{tag:"Member Story",btn:"Meet our club"},
- found:{tag:"Our Story",title:"A long-time Toastmaster brings the stage to TCVGH",text:["Dr. Fu joined Toastmasters more than 30 years ago and learned a great deal from it.","That is why our hospital now has a club of its own."],btn:"Read our story"},
- join:{tag:"Join Us",title:"The next story is yours to tell",text:["You don't have to be a great speaker or have perfect English. Come sit in and see how we practice."],btn:"I'd like to join"}},
+ found:{tag:"Our Story",title:"A long-time Toastmaster brings the stage to TCVGH",text:["More than 30 years ago, Dr. Fu walked into his first Toastmasters meeting.","English was only the beginning. He learned to lead, to connect, and to put a room at ease with humor."],key:"That gift is now here at TCVGH, waiting for you to open it.",btn:"Read our story"},
+ join:{tag:"Join Us",title:"The next star is you",text:["First, you hold the timer. Next, you give a speaker your feedback. Then one day, the stage is yours.","Every new role gives you a new strength."],key:"Which role will you play next?",btn:"I want to try"}},
 zh:{h:"左右滑動預覽，確認後再傳送",alt:"中榮國際演講會｜",go:"選擇群組並傳送",login:"用 LINE 登入後傳送",no:"無法傳送",upd:"請更新 LINE 後再試一次。",sent:"已傳送！",cancel:"已取消，沒有傳送。",fail:"傳送失敗：",boot:"啟動失敗",wait:"準備中…",
- meet:{tag:"下次例會",when:"時間",where:"地點",need:"徵求",time:"18:30–20:00",place:"研究大樓 2 樓 第三會議室",ask:"想試哪個角色？直接在群組回覆就可以。",come:"歡迎帶一位同事來旁聽。",btn:"看例會怎麼進行"},
+ meet:{tag:"下次例會",when:"時間",where:"地點",need:"徵求",cast:"上場名單",time:"18:30–20:00",place:"研究大樓 2 樓 第三會議室",ask:"想試哪個角色？直接在群組回覆就可以。",come:"歡迎帶一位同事來旁聽。",btn:"看例會怎麼進行",who:"看誰上場"},
  story:{tag:"會員故事",btn:"認識我們的分會"},
- found:{tag:"創會故事",title:"老 Toastmaster 把舞台帶回中榮",text:["傅醫師三十多年前就加入 Toastmasters，在這裡學到很多。","所以，中榮也有了這個社團。"],btn:"看創會故事"},
- join:{tag:"加入我們",title:"下一個故事，等你來說",text:["不用會演講，也不用英文很好。先來坐坐，看看我們怎麼練習。"],btn:"我想加入"}}};
+ found:{tag:"創會故事",title:"老 Toastmaster 把舞台帶回中榮",text:["三十幾年前，傅醫師第一次走進 Toastmasters。","英文只是開始。一路走來，他學會了領導、溝通，也學會用幽默讓人放鬆。"],key:"這份禮物，現在也在中榮等你打開。",btn:"看創會故事"},
+ join:{tag:"加入我們",title:"你就是下個主角",text:["第一次，按下計時器。第二次，為講者說一句回饋。再下一次，換你站上台。","每換一個角色，你就多一種本事。"],key:"下一場，你想演誰？",btn:"我想試試"}}};
+// 上場名單 d.r：{代碼:"姓名" 或 [姓名]}；中文姓名第二個字改成 O
+const CAST=[["TM","Toastmaster","主持人"],["S","Speakers","講者"],["E","Evaluators","講評員"],["TT","Table Topics","即席演講"],["GE","Gen. Evaluator","總講評"],["T","Timer","計時員"],["A","Ah-Counter","贅詞計數員"],["G","Grammarian","語言講評員"],["C","Captain","例會召集人"],["P","Photographer","拍照"]];
+const mask=n=>S(n,24).replace(/^([\u4e00-\u9fff])[\u4e00-\u9fff]/,"$1O");
 // 角色中文 → 英文（依輪值總表）
 const ROLE={"例會召集人":"Captain","總主持人":"Toastmaster","計時員":"Timer","贅語紀錄員":"Ah-Counter","贅詞計數員":"Ah-Counter","文法員":"Grammarian","語言講評員":"Grammarian","即席問答主持人":"Table Topics Master","即席演講主持人":"Table Topics Master","總講評":"General Evaluator","拍照":"Photographer","寫故事":"Story writer"};
 const role=x=>{const k=x.replace(/\s/g,""),m=k.match(/^(演講者|講者|講評)(\d)$/);return m?(m[1]==="講評"?"Evaluator ":"Speaker ")+m[2]:ROLE[k]||x};
 let LANG=new URLSearchParams(location.search).get("l")==="zh"?"zh":"en";
-// 晨報連結用 ?d= 帶入：m 例會日 g 缺額 s 會員故事{n 姓名,j 職類,t 標題,p 內文,q 金句,e:{n,j,t,p,q} 英文版}；l=zh 預設中文
+// 晨報連結用 ?d= 帶入：m 例會日 g 缺額 r 上場名單 s 會員故事{n 姓名,j 職類,t 標題,p 內文,q 金句,e:{n,j,t,p,q} 英文版}；l=zh 預設中文
 function data(){try{const d=new URLSearchParams(location.search).get("d");if(!d)return{};
  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0))))||{}}catch(e){return{}}}
 const S=(v,n)=>String(v||"").trim().slice(0,n);
 function cards(){const d=data(),x=TX[LANG],en=LANG==="en",U=SITE+PATH[LANG],now=new Date(Date.now()+288e5).toISOString().slice(0,10);
  const day=MEETS.includes(d.m)&&d.m>=now?d.m:MEETS.find(v=>v>=now),out=[],s0=d.s&&d.s.n&&d.s.p?d.s:null,s=s0&&en&&s0.e&&s0.e.p?{...s0,q:"",...s0.e}:s0;
- if(day){const g=(Array.isArray(d.g)&&d.m===day?d.g:[]).map(v=>S(v,12)).filter(Boolean).slice(0,8).map(v=>en?role(v):v),[,m,dd]=day.split("-"),t=x.meet;
-  out.push({img:"meet",tag:t.tag,title:en?`${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]} ${+dd} (Wed) – see you there`:`${+m}/${+dd}（三）晚上見`,rows:[[t.when,t.time],[t.where,t.place],...(g.length?[[t.need,g.join(en?", ":"、")]]:[])],text:[g.length?t.ask:t.come],btn:t.btn,url:U+"/meeting"})}
+ if(day){const g=(Array.isArray(d.g)&&d.m===day?d.g:[]).map(v=>S(v,12)).filter(Boolean).slice(0,8).map(v=>en?role(v):v),[,m,dd]=day.split("-"),t=x.meet,
+  cast=d.m===day&&d.r&&typeof d.r==="object"?CAST.map(([k,e,z])=>[en?e:z,[].concat(d.r[k]||[]).map(mask).filter(Boolean).join(en?", ":"、")]).filter(v=>v[1]):[];
+  out.push({img:"meet",tag:t.tag,title:en?`${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m-1]} ${+dd} (Wed) – see you there`:`${+m}/${+dd}（三）晚上見`,rows:[[t.when,t.time],[t.where,t.place]],need:g.length?[t.need,g.join(en?", ":"、")]:null,head:cast.length?t.cast:"",cast,text:[g.length?t.ask:t.come],btn:cast.length?t.who:t.btn,url:U+"/meeting"+(cast.length?"#lineup":"")})}
  if(s)out.push({img:"voice",tag:x.story.tag,title:S(s.t,en?70:40)||S(s.n,40),sub:[S(s.n,40),S(s.j,40)].filter(Boolean).join(en?" | ":"｜"),text:[S(s.p,en?420:220)],quote:S(s.q,en?120:60),btn:x.story.btn,url:U});
  else out.push({img:CLUB,...x.found,url:U+"/story"});
  out.push({img:TEAM,...x.join,url:U+"/contact"});return out}
@@ -58,14 +62,17 @@ function bubble(c){const red=c.img==="meet"||c.img==="voice",col=red?RED:BLUE;re
  body:X("vertical",[T(c.tag,{size:"xs",weight:"bold",color:col}),T(c.title,{size:"xl",weight:"bold"}),
   ...(c.sub?[T(c.sub,{color:GRAY})]:[]),
   ...(c.rows||[]).map(r=>X("horizontal",[T(r[0],{weight:"bold",color:col,flex:LANG==="en"?3:2}),T(r[1],{flex:6})],{spacing:"md"})),
+  ...(c.head?[X("vertical",[T(c.head,{weight:"bold",color:col}),...c.cast.map(r=>X("horizontal",[T(r[0],{color:GRAY,flex:5}),T(r[1],{weight:"bold",flex:6})],{spacing:"md"}))],{backgroundColor:"#F8F1F2",cornerRadius:"8px",paddingAll:"12px",spacing:"sm"})]:[]),
+  ...(c.need?[X("horizontal",[T(c.need[0],{weight:"bold",color:col,flex:LANG==="en"?3:2}),T(c.need[1],{flex:6})],{spacing:"md"})]:[]),
   ...(c.text||[]).map(t=>T(t,{lineSpacing:"6px"})),
+  ...(c.key?[X("vertical",[T(c.key,{weight:"bold",size:"md"})],{backgroundColor:"#FBF6DC",cornerRadius:"8px",paddingAll:"12px"})]:[]),
   ...(c.quote?[X("vertical",[T(LANG==="en"?"“"+c.quote+"”":"「"+c.quote+"」",{weight:"bold",size:"md"})],{backgroundColor:"#FBF6DC",cornerRadius:"8px",paddingAll:"12px"})]:[])],{spacing:"md",paddingAll:"20px"}),
  footer:X("vertical",[{type:"button",style:"primary",color:col,height:"sm",action:{type:"uri",label:c.btn,uri:c.url}}],{paddingAll:"16px",paddingTop:"0px"})}}
 const $=id=>document.getElementById(id),Z={xs:12,sm:14,md:16,xl:20};let MESSAGE;
 function el(n){let e;if(n.type==="text"){e=document.createElement("div");e.textContent=n.text;e.style.cssText=`font-size:${Z[n.size]}px;line-height:1.55;color:${n.color};font-weight:${n.weight||"normal"};flex:${n.flex||"none"}`;return e}
  if(n.type==="image"){e=document.createElement("img");e.src=n.url.replace(IMG,"");e.alt="";return e}
  if(n.type==="button"){e=document.createElement("a");e.textContent=n.action.label;e.href=n.action.uri;e.style.background=n.color;return e}
- e=document.createElement("div");e.style.cssText=`display:flex;flex-direction:${n.layout==="vertical"?"column":"row"};gap:10px;padding:${n.paddingAll||0};background:${n.backgroundColor||"none"};border-radius:${n.cornerRadius||0}`;if(n.paddingTop)e.style.paddingTop=n.paddingTop;n.contents.forEach(x=>e.append(el(x)));return e}
+ e=document.createElement("div");e.style.cssText=`display:flex;flex-direction:${n.layout==="vertical"?"column":"row"};gap:${n.spacing==="sm"?4:10}px;padding:${n.paddingAll||0};background:${n.backgroundColor||"none"};border-radius:${n.cornerRadius||0}`;if(n.paddingTop)e.style.paddingTop=n.paddingTop;n.contents.forEach(x=>e.append(el(x)));return e}
 function draw(){const cs=cards();MESSAGE={type:"flex",altText:TX[LANG].alt+cs[0].title,contents:{type:"carousel",contents:cs.map(bubble)}};
  $("cards").replaceChildren(...MESSAGE.contents.contents.map(c=>{const d=document.createElement("div"),b=el(c.body);d.className="c";b.classList.add("b");d.append(el(c.hero),b,el(c.footer));return d}))}
 let st="wait",err="";
